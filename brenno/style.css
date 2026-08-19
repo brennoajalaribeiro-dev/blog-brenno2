@@ -1,0 +1,697 @@
+# style.css
+
+```css
+/* =========================================================
+   DIÁRIO DE UM PESCADOR
+   Tema: Azul Turquesa Escuro
+   ========================================================= */
+
+
+/* ---------- Variáveis ---------- */
+
+:root {
+    --turquesa-escuro: #006d77;
+    --turquesa: #008c95;
+    --turquesa-claro: #83c5be;
+
+    --azul-profundo: #023047;
+    --azul-noite: #011f2b;
+
+    --verde-natural: #2a9d8f;
+
+    --branco: #ffffff;
+    --cinza-claro: #f2f7f7;
+    --cinza: #64748b;
+    --cinza-escuro: #263238;
+
+    --sombra: 0 15px 40px rgba(0, 45, 55, 0.12);
+
+    --radius: 18px;
+
+    --container: 1120px;
+}
+
+
+/* ---------- Reset ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Arial,
+        sans-serif;
+
+    background: var(--cinza-claro);
+    color: var(--cinza-escuro);
+    line-height: 1.7;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: min(90%, var(--container));
+    margin-inline: auto;
+}
+
+
+/* ---------- Hero ---------- */
+
+.hero {
+    min-height: 720px;
+
+    color: var(--branco);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(1, 31, 43, 0.96),
+            rgba(0, 109, 119, 0.88)
+        );
+
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* Efeito decorativo */
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+
+    border-radius: 50%;
+
+    background: rgba(131, 197, 190, 0.08);
+
+    pointer-events: none;
+}
+
+.hero::before {
+    width: 500px;
+    height: 500px;
+
+    right: -180px;
+    top: 80px;
+}
+
+.hero::after {
+    width: 350px;
+    height: 350px;
+
+    left: -160px;
+    bottom: -120px;
+}
+
+
+/* ---------- Navbar ---------- */
+
+.navbar {
+    width: min(90%, var(--container));
+
+    margin-inline: auto;
+
+    padding: 28px 0;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    position: relative;
+    z-index: 2;
+}
+
+.logo {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+
+    list-style: none;
+}
+
+.nav-links a {
+    color: rgba(255, 255, 255, 0.85);
+
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--branco);
+}
+
+
+/* ---------- Hero Content ---------- */
+
+.hero-content {
+    width: min(90%, 850px);
+
+    margin: 0 auto;
+
+    padding: 130px 0 100px;
+
+    text-align: center;
+
+    position: relative;
+    z-index: 1;
+}
+
+.tag,
+.section-label {
+    display: inline-block;
+
+    margin-bottom: 18px;
+
+    color: var(--turquesa-claro);
+
+    font-size: 0.78rem;
+    font-weight: 800;
+
+    letter-spacing: 0.18em;
+}
+
+.hero h1 {
+    margin-bottom: 12px;
+
+    font-size: clamp(3rem, 8vw, 6.2rem);
+
+    line-height: 0.98;
+
+    letter-spacing: -0.06em;
+}
+
+.subtitle {
+    margin-bottom: 25px;
+
+    color: var(--turquesa-claro);
+
+    font-size: clamp(1.3rem, 3vw, 2rem);
+
+    font-weight: 600;
+}
+
+.hero-description {
+    max-width: 650px;
+
+    margin: 0 auto 35px;
+
+    color: rgba(255, 255, 255, 0.82);
+
+    font-size: 1.08rem;
+}
+
+
+/* ---------- Botão ---------- */
+
+.button {
+    display: inline-block;
+
+    padding: 14px 28px;
+
+    border-radius: 50px;
+
+    background: var(--turquesa-claro);
+    color: var(--azul-noite);
+
+    font-weight: 800;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+.button:hover {
+    background: var(--branco);
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ---------- Seções ---------- */
+
+.section {
+    padding: 100px 0;
+}
+
+.intro {
+    background: var(--branco);
+}
+
+.intro .container {
+    max-width: 850px;
+}
+
+.intro h2,
+.about h2 {
+    margin-bottom: 25px;
+
+    color: var(--azul-profundo);
+
+    font-size: clamp(2rem, 4vw, 3.2rem);
+
+    line-height: 1.1;
+
+    letter-spacing: -0.04em;
+}
+
+.intro p,
+.about p {
+    margin-bottom: 18px;
+
+    color: var(--cinza);
+
+    font-size: 1.05rem;
+}
+
+
+/* ---------- Artigo ---------- */
+
+.article {
+    background:
+        linear-gradient(
+            180deg,
+            #eef7f7 0%,
+            #f8fbfb 100%
+        );
+}
+
+.article-container {
+    max-width: 1000px;
+}
+
+.article h2 {
+    margin-bottom: 25px;
+
+    color: var(--azul-profundo);
+
+    font-size: clamp(2.3rem, 5vw, 4rem);
+
+    line-height: 1.05;
+
+    letter-spacing: -0.05em;
+}
+
+.article-intro {
+    max-width: 800px;
+
+    margin-bottom: 55px;
+
+    color: var(--cinza);
+
+    font-size: 1.12rem;
+}
+
+
+/* ---------- Cards dos peixes ---------- */
+
+.fish-card {
+    display: grid;
+
+    grid-template-columns: 80px 1fr;
+
+    gap: 30px;
+
+    margin-bottom: 30px;
+
+    padding: 40px;
+
+    border: 1px solid rgba(0, 109, 119, 0.1);
+
+    border-radius: var(--radius);
+
+    background: var(--branco);
+
+    box-shadow: var(--sombra);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.fish-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 20px 45px rgba(0, 45, 55, 0.16);
+}
+
+.fish-number {
+    width: 60px;
+    height: 60px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: var(--turquesa-escuro);
+    color: var(--branco);
+
+    font-size: 1.1rem;
+    font-weight: 900;
+}
+
+.fish-card h3 {
+    margin-bottom: 18px;
+
+    color: var(--azul-profundo);
+
+    font-size: 1.8rem;
+
+    line-height: 1.2;
+}
+
+.fish-card h4 {
+    margin-top: 25px;
+    margin-bottom: 7px;
+
+    color: var(--turquesa-escuro);
+
+    font-size: 1rem;
+
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.fish-card p {
+    color: var(--cinza);
+}
+
+
+/* ---------- Caixa de dica ---------- */
+
+.tip {
+    margin-top: 25px;
+    padding: 18px 20px;
+
+    border-left: 4px solid var(--turquesa);
+
+    border-radius: 0 10px 10px 0;
+
+    background: #e7f5f4;
+
+    color: #35565b;
+
+    font-size: 0.95rem;
+}
+
+
+/* ---------- Equipamentos ---------- */
+
+.equipment {
+    margin-top: 80px;
+    padding: 45px;
+
+    border-radius: var(--radius);
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--azul-profundo),
+            var(--turquesa-escuro)
+        );
+
+    color: var(--branco);
+}
+
+.equipment .section-label {
+    color: var(--turquesa-claro);
+}
+
+.equipment h3 {
+    margin-bottom: 15px;
+
+    font-size: 2rem;
+}
+
+.equipment > p {
+    max-width: 750px;
+
+    margin-bottom: 35px;
+
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.equipment-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 18px;
+}
+
+.equipment-item {
+    padding: 25px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 14px;
+
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.equipment-item span {
+    display: block;
+
+    margin-bottom: 15px;
+
+    font-size: 2rem;
+}
+
+.equipment-item h4 {
+    margin-bottom: 8px;
+}
+
+.equipment-item p {
+    color: rgba(255, 255, 255, 0.7);
+
+    font-size: 0.9rem;
+}
+
+
+/* ---------- Dicas ---------- */
+
+.tips {
+    margin-top: 70px;
+}
+
+.tips h3 {
+    margin-bottom: 25px;
+
+    color: var(--azul-profundo);
+
+    font-size: 2rem;
+}
+
+.tips ol {
+    display: grid;
+
+    gap: 14px;
+
+    padding-left: 25px;
+}
+
+.tips li {
+    padding-left: 8px;
+
+    color: var(--cinza);
+}
+
+.tips strong {
+    color: var(--turquesa-escuro);
+}
+
+
+/* ---------- Sobre ---------- */
+
+.about {
+    background: var(--branco);
+}
+
+.about .container {
+    max-width: 800px;
+}
+
+
+/* ---------- Footer ---------- */
+
+.footer {
+    padding: 55px 0;
+
+    background: var(--azul-noite);
+
+    color: var(--branco);
+}
+
+.footer-content {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 40px;
+}
+
+.footer h3 {
+    margin-bottom: 5px;
+
+    font-size: 1.3rem;
+}
+
+.footer p {
+    color: rgba(255, 255, 255, 0.6);
+
+    font-size: 0.9rem;
+}
+
+.footer-author {
+    text-align: right;
+}
+
+.footer-author strong {
+    color: var(--turquesa-claro);
+}
+
+.copyright {
+    margin-top: 8px;
+
+    font-size: 0.78rem !important;
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .equipment-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .fish-card {
+        grid-template-columns: 60px 1fr;
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    .hero {
+        min-height: 650px;
+    }
+
+    .navbar {
+        flex-direction: column;
+
+        gap: 20px;
+    }
+
+    .nav-links {
+        gap: 18px;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+    }
+
+    .hero-content {
+        padding-top: 90px;
+    }
+
+    .section {
+        padding: 70px 0;
+    }
+
+    .fish-card {
+        grid-template-columns: 1fr;
+
+        padding: 28px;
+    }
+
+    .fish-number {
+        width: 50px;
+        height: 50px;
+    }
+
+    .equipment {
+        padding: 30px 25px;
+    }
+
+    .equipment-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .footer-author {
+        text-align: left;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .hero h1 {
+        font-size: 3.1rem;
+    }
+
+    .hero-description {
+        font-size: 0.98rem;
+    }
+
+    .nav-links {
+        font-size: 0.85rem;
+    }
+
+    .fish-card {
+        padding: 23px;
+    }
+
+    .fish-card h3 {
+        font-size: 1.5rem;
+    }
+
+    .equipment h3,
+    .tips h3 {
+        font-size: 1.6rem;
+    }
+}
+```
